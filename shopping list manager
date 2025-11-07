@@ -1,0 +1,91 @@
+print("=" * 50)
+print("SHOPPING LIST MANAGER")
+print("=" * 50)
+
+shopping_list = []
+total_cost = 0
+
+while True:
+    print("\nWhat would you like to do?")
+    print("1. Add item")
+    print("2. View shopping list")
+    print("3. Remove item")
+    print("4. Clear all items")
+    print("5. Exit")
+    
+    choice = input("\nEnter your choice (1-5): ")
+    
+    if choice == "1":
+        print("\n--- ADD ITEM ---")
+        item_name = input("Item name: ")
+        quantity = input("Quantity: ")
+        price = input("Price per item: $")
+        
+        # Calculate item total
+        item_total = float(price) * float(quantity)
+        total_cost = total_cost + item_total
+        
+        # Add to list as a string
+        item_info = item_name + " | Qty: " + quantity + " | $" + price + " each | Total: $" + str(round(item_total, 2))
+        shopping_list.append(item_info)
+        
+        print("\n✓ Item added successfully!")
+        
+    elif choice == "2":
+        print("\n--- YOUR SHOPPING LIST ---")
+        if len(shopping_list) == 0:
+            print("Your shopping list is empty!")
+        else:
+            for i in range(len(shopping_list)):
+                print(str(i + 1) + ". " + shopping_list[i])
+            print("\n" + "-" * 50)
+            print("TOTAL ESTIMATED COST: $" + str(round(total_cost, 2)))
+            print("-" * 50)
+    
+    elif choice == "3":
+        print("\n--- REMOVE ITEM ---")
+        if len(shopping_list) == 0:
+            print("Your shopping list is empty!")
+        else:
+            for i in range(len(shopping_list)):
+                print(str(i + 1) + ". " + shopping_list[i])
+            
+            remove_num = input("\nEnter item number to remove: ")
+            index = int(remove_num) - 1
+            
+            if index >= 0 and index < len(shopping_list):
+                removed_item = shopping_list[index]
+                
+                # Extract price from the removed item to update total
+                # This is a simplified approach
+                print("\n✓ Removed: " + removed_item)
+                shopping_list.pop(index)
+                
+                # Recalculate total cost
+                total_cost = 0
+                for item in shopping_list:
+                    # Extract total from each item (simplified)
+                    parts = item.split("Total: $")
+                    if len(parts) == 2:
+                        total_cost = total_cost + float(parts[1])
+            else:
+                print("\n✗ Invalid item number!")
+    
+    elif choice == "4":
+        print("\n--- CLEAR LIST ---")
+        confirm = input("Are you sure you want to clear all items? (yes/no): ")
+        if confirm.lower() == "yes":
+            shopping_list = []
+            total_cost = 0
+            print("\n✓ All items cleared!")
+        else:
+            print("\n✗ Clear cancelled.")
+    
+    elif choice == "5":
+        print("\n" + "=" * 50)
+        print("Thank you for using Shopping List Manager!")
+        print("=" * 50)
+        break
+    
+    else:
+        print("\n✗ Invalid choice! Please enter 1-5.")
