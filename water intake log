@@ -1,0 +1,193 @@
+print("=" * 60)
+print("💧 DAILY WATER INTAKE TRACKER 💧")
+print("=" * 60)
+
+# Default goal (in oz)
+daily_goal = 0
+total_intake = 0
+intake_log = []
+
+print("\nStay hydrated! Track your water intake throughout the day.")
+
+while True:
+    print("\n--- MAIN MENU ---")
+    print("1. Set daily water goal")
+    print("2. Log water intake")
+    print("3. View today's progress")
+    print("4. View intake log")
+    print("5. Reset today's tracker")
+    print("6. Exit")
+    
+    choice = input("\nEnter your choice (1-6): ")
+    
+    if choice == "1":
+        print("\n--- SET DAILY GOAL ---")
+        print("Common goals:")
+        print("  • 64 oz (8 cups)")
+        print("  • 80 oz (10 cups)")
+        print("  • 100 oz (12.5 cups)")
+        print("  • Custom amount")
+        
+        goal_input = input("\nEnter your daily goal in oz: ")
+        daily_goal = float(goal_input)
+        
+        cups = daily_goal / 8
+        
+        print("\n✓ Goal set!")
+        print("Daily goal: " + str(daily_goal) + " oz (" + str(round(cups, 1)) + " cups)")
+    
+    elif choice == "2":
+        if daily_goal == 0:
+            print("\n⚠️  Please set your daily goal first (option 1)!")
+        else:
+            print("\n--- LOG WATER INTAKE ---")
+            print("Quick options:")
+            print("  1. Small glass (8 oz)")
+            print("  2. Medium glass (12 oz)")
+            print("  3. Large glass (16 oz)")
+            print("  4. Water bottle (20 oz)")
+            print("  5. Large bottle (32 oz)")
+            print("  6. Custom amount")
+            
+            amount_choice = input("\nChoose an option (1-6): ")
+            
+            amount = 0
+            description = ""
+            
+            if amount_choice == "1":
+                amount = 8
+                description = "Small glass"
+            elif amount_choice == "2":
+                amount = 12
+                description = "Medium glass"
+            elif amount_choice == "3":
+                amount = 16
+                description = "Large glass"
+            elif amount_choice == "4":
+                amount = 20
+                description = "Water bottle"
+            elif amount_choice == "5":
+                amount = 32
+                description = "Large bottle"
+            elif amount_choice == "6":
+                custom_amount = input("Enter amount in oz: ")
+                amount = float(custom_amount)
+                description = "Custom"
+            else:
+                print("\n✗ Invalid choice!")
+                continue
+            
+            # Add to total
+            total_intake = total_intake + amount
+            
+            # Add to log
+            log_entry = description + " - " + str(amount) + " oz"
+            intake_log.append(log_entry)
+            
+            print("\n✓ Logged " + str(amount) + " oz!")
+            print("Total today: " + str(total_intake) + " oz / " + str(daily_goal) + " oz")
+            
+            # Show progress
+            if daily_goal > 0:
+                progress_percent = (total_intake / daily_goal) * 100
+                print("Progress: " + str(round(progress_percent, 1)) + "%")
+                
+                remaining = daily_goal - total_intake
+                
+                if remaining <= 0:
+                    print("\n🎉 Congratulations! You've reached your goal! 🎉")
+                else:
+                    print("Remaining: " + str(round(remaining, 1)) + " oz")
+    
+    elif choice == "3":
+        print("\n" + "=" * 60)
+        print("📊 TODAY'S PROGRESS")
+        print("=" * 60)
+        
+        if daily_goal == 0:
+            print("\n⚠️  Please set your daily goal first (option 1)!")
+        else:
+            print("\n💧 Daily Goal: " + str(daily_goal) + " oz")
+            print("💧 Total Intake: " + str(total_intake) + " oz")
+            
+            remaining = daily_goal - total_intake
+            
+            if remaining <= 0:
+                print("💧 Remaining: 0 oz")
+                print("\n🎉 GOAL ACHIEVED! Great job staying hydrated! 🎉")
+            else:
+                print("💧 Remaining: " + str(round(remaining, 1)) + " oz")
+                
+                # Calculate glasses needed
+                glasses_needed = remaining / 8
+                print("\n📍 That's about " + str(round(glasses_needed, 1)) + " more cup(s) to go!")
+            
+            # Progress bar
+            if daily_goal > 0:
+                progress_percent = (total_intake / daily_goal) * 100
+                
+                if progress_percent > 100:
+                    progress_percent = 100
+                
+                print("\n📈 Progress: " + str(round(progress_percent, 1)) + "%")
+                
+                # Visual progress bar
+                bar_length = 30
+                filled_length = int(bar_length * progress_percent / 100)
+                bar = "█" * filled_length + "░" * (bar_length - filled_length)
+                print("[" + bar + "]")
+                
+                # Motivational messages
+                if progress_percent < 25:
+                    print("\n💪 Just getting started! Keep it up!")
+                elif progress_percent < 50:
+                    print("\n👍 Good progress! You're a quarter of the way there!")
+                elif progress_percent < 75:
+                    print("\n🌟 Halfway there! Keep drinking!")
+                elif progress_percent < 100:
+                    print("\n🔥 Almost there! You can do it!")
+                else:
+                    print("\n🏆 Outstanding hydration! You're a hydration champion!")
+    
+    elif choice == "4":
+        print("\n" + "=" * 60)
+        print("📝 INTAKE LOG")
+        print("=" * 60)
+        
+        if len(intake_log) == 0:
+            print("\nNo water logged yet today.")
+        else:
+            print("\nToday's water intake:")
+            for i in range(len(intake_log)):
+                print(str(i + 1) + ". " + intake_log[i])
+            
+            print("\n" + "-" * 60)
+            print("Total entries: " + str(len(intake_log)))
+            print("Total intake: " + str(total_intake) + " oz")
+    
+    elif choice == "5":
+        print("\n--- RESET TRACKER ---")
+        confirm = input("Are you sure you want to reset today's tracker? (yes/no): ")
+        
+        if confirm.lower() == "yes":
+            total_intake = 0
+            intake_log = []
+            print("\n✓ Tracker reset! Start fresh for a new day!")
+        else:
+            print("\n✗ Reset cancelled.")
+    
+    elif choice == "6":
+        print("\n" + "=" * 60)
+        
+        if daily_goal > 0 and total_intake >= daily_goal:
+            print("🎉 Excellent work today! You reached your hydration goal! 🎉")
+        elif total_intake > 0:
+            print("💧 Good effort today! Remember to stay hydrated tomorrow! 💧")
+        else:
+            print("💧 Stay hydrated! See you tomorrow! 💧")
+        
+        print("=" * 60)
+        break
+    
+    else:
+        print("\n✗ Invalid choice! Please enter 1-6.")
