@@ -1,0 +1,192 @@
+print("=" * 60)
+print("✈️  TRAVEL PLANNER ✈️")
+print("=" * 60)
+
+# Travel details
+destination = ""
+start_date = ""
+end_date = ""
+budget = 0
+travelers = 0
+
+# Lists for itinerary
+activities = []
+accommodations = []
+transportation = []
+expenses = []
+
+total_expenses = 0
+
+while True:
+    print("\n--- MAIN MENU ---")
+    print("1. Set trip details")
+    print("2. Add activity to itinerary")
+    print("3. Add accommodation")
+    print("4. Add transportation")
+    print("5. Add expense")
+    print("6. View complete travel plan")
+    print("7. View budget summary")
+    print("8. Exit")
+    
+    choice = input("\nEnter your choice (1-8): ")
+    
+    if choice == "1":
+        print("\n--- SET TRIP DETAILS ---")
+        destination = input("Destination: ")
+        start_date = input("Start date (e.g., Dec 15, 2025): ")
+        end_date = input("End date (e.g., Dec 22, 2025): ")
+        budget = input("Total budget: $")
+        travelers = input("Number of travelers: ")
+        
+        print("\n✓ Trip details saved!")
+        print("Destination: " + destination)
+        print("Dates: " + start_date + " to " + end_date)
+        print("Budget: $" + budget + " for " + travelers + " traveler(s)")
+    
+    elif choice == "2":
+        print("\n--- ADD ACTIVITY ---")
+        activity_name = input("Activity name: ")
+        activity_date = input("Date: ")
+        activity_time = input("Time: ")
+        activity_cost = input("Cost per person: $")
+        
+        activity_info = activity_date + " | " + activity_time + " | " + activity_name + " | $" + activity_cost + " per person"
+        activities.append(activity_info)
+        
+        # Add to expenses
+        if activity_cost != "0" and activity_cost != "":
+            total_activity_cost = float(activity_cost) * float(travelers)
+            total_expenses = total_expenses + total_activity_cost
+            expense_entry = "Activity: " + activity_name + " | $" + str(round(total_activity_cost, 2))
+            expenses.append(expense_entry)
+        
+        print("\n✓ Activity added to itinerary!")
+    
+    elif choice == "3":
+        print("\n--- ADD ACCOMMODATION ---")
+        hotel_name = input("Hotel/Accommodation name: ")
+        checkin = input("Check-in date: ")
+        checkout = input("Check-out date: ")
+        nights = input("Number of nights: ")
+        cost_per_night = input("Cost per night: $")
+        
+        total_hotel_cost = float(nights) * float(cost_per_night)
+        
+        accommodation_info = hotel_name + " | " + checkin + " to " + checkout + " | " + nights + " nights | $" + cost_per_night + "/night | Total: $" + str(round(total_hotel_cost, 2))
+        accommodations.append(accommodation_info)
+        
+        # Add to expenses
+        total_expenses = total_expenses + total_hotel_cost
+        expense_entry = "Accommodation: " + hotel_name + " | $" + str(round(total_hotel_cost, 2))
+        expenses.append(expense_entry)
+        
+        print("\n✓ Accommodation added!")
+    
+    elif choice == "4":
+        print("\n--- ADD TRANSPORTATION ---")
+        transport_type = input("Type (flight/train/car rental/etc): ")
+        transport_date = input("Date: ")
+        transport_route = input("From → To: ")
+        transport_cost = input("Total cost: $")
+        
+        transport_info = transport_date + " | " + transport_type + " | " + transport_route + " | $" + transport_cost
+        transportation.append(transport_info)
+        
+        # Add to expenses
+        total_expenses = total_expenses + float(transport_cost)
+        expense_entry = "Transportation: " + transport_type + " | $" + transport_cost
+        expenses.append(expense_entry)
+        
+        print("\n✓ Transportation added!")
+    
+    elif choice == "5":
+        print("\n--- ADD EXPENSE ---")
+        expense_name = input("Expense description: ")
+        expense_amount = input("Amount: $")
+        
+        total_expenses = total_expenses + float(expense_amount)
+        expense_entry = expense_name + " | $" + expense_amount
+        expenses.append(expense_entry)
+        
+        print("\n✓ Expense added!")
+    
+    elif choice == "6":
+        print("\n" + "=" * 60)
+        print("📋 COMPLETE TRAVEL PLAN")
+        print("=" * 60)
+        
+        if destination == "":
+            print("\n⚠️  No trip details set yet! Use option 1 first.")
+        else:
+            print("\n🌍 DESTINATION: " + destination)
+            print("📅 DATES: " + start_date + " to " + end_date)
+            print("👥 TRAVELERS: " + travelers)
+            print("💰 BUDGET: $" + budget)
+            
+            print("\n" + "-" * 60)
+            print("🏨 ACCOMMODATIONS:")
+            print("-" * 60)
+            if len(accommodations) == 0:
+                print("No accommodations added yet.")
+            else:
+                for i in range(len(accommodations)):
+                    print(str(i + 1) + ". " + accommodations[i])
+            
+            print("\n" + "-" * 60)
+            print("🚗 TRANSPORTATION:")
+            print("-" * 60)
+            if len(transportation) == 0:
+                print("No transportation added yet.")
+            else:
+                for i in range(len(transportation)):
+                    print(str(i + 1) + ". " + transportation[i])
+            
+            print("\n" + "-" * 60)
+            print("🎯 ACTIVITIES & ITINERARY:")
+            print("-" * 60)
+            if len(activities) == 0:
+                print("No activities added yet.")
+            else:
+                for i in range(len(activities)):
+                    print(str(i + 1) + ". " + activities[i])
+    
+    elif choice == "7":
+        print("\n" + "=" * 60)
+        print("💰 BUDGET SUMMARY")
+        print("=" * 60)
+        
+        if budget == 0 or budget == "":
+            print("\n⚠️  No budget set yet! Use option 1 first.")
+        else:
+            print("\nTotal Budget: $" + budget)
+            print("Total Spent: $" + str(round(total_expenses, 2)))
+            
+            remaining = float(budget) - total_expenses
+            print("Remaining: $" + str(round(remaining, 2)))
+            
+            if remaining < 0:
+                print("\n⚠️  WARNING: You are over budget by $" + str(round(abs(remaining), 2)) + "!")
+            elif remaining > 0:
+                print("\n✓ You are within budget!")
+            
+            print("\n" + "-" * 60)
+            print("EXPENSE BREAKDOWN:")
+            print("-" * 60)
+            if len(expenses) == 0:
+                print("No expenses recorded yet.")
+            else:
+                for i in range(len(expenses)):
+                    print(str(i + 1) + ". " + expenses[i])
+            
+            if float(budget) > 0:
+                percent_used = (total_expenses / float(budget)) * 100
+                print("\n📊 Budget Usage: " + str(round(percent_used, 1)) + "%")
+    
+    elif choice == "8":
+        print("\n" + "=" * 60)
+        print("🌟 Happy travels! Have a great trip to " + destination + "! 🌟")
+        print("=" * 60)
+        break
+    
+    else:
+        print("\n✗ Invalid choice! Please enter 1-8.")
